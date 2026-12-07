@@ -1,35 +1,23 @@
-# Projekt - OMDB API
+# Movie researcher (Java, OMDb API and MySQL)
 
-## Förutsättningar
+A Java console application that looks up movies in the [OMDb API](https://www.omdbapi.com/) and stores the results in a MySQL database. From a text menu you can search by title, year, actor or director.
 
-Att ni installerat relevanta programvaror och verktyg som används i kursen.
+Built as a course assignment in a 2024 Java course. The assignment brief is in [requirements.md](requirements.md) (Swedish), and a short write-up is in [documentation/personal_reflections.md](documentation/personal_reflections.md).
 
-## Kravspecifikation
+## Tech stack
 
-För att projektet ska bli godkänt ska följande krav i filen [requirements.md](requirements.md)
-vara uppfyllda.
+Java 21, JDBC with MySQL Connector/J, org.json, dotenv-java, Maven.
 
-## Rättning
+## Running it
 
-- Rättning kommer ske automatiskt i pipelinen.
-- Ni ska lämna in en inlämningsrapport i en markdown fil som
-  heter [`personal_reflections.md`](documentation/personal_reflections.md) i mappen `documentation/answers`.
+1. Get an OMDb API key and start a MySQL server.
+2. Fill in the `.env` file in the project root: `OMDB_API_KEY`, `DB_USER`, `DB_PASSWORD`, `DB_DRIVER`, `DB_SERVER`, `DB_PORT` and `DB_DATABASE`.
+3. Build and run `se.dsve.Main`, for example from your IDE, or with Maven:
 
-## Sista inlämningstid
+   ```bash
+   mvn compile exec:java -Dexec.mainClass=se.dsve.Main
+   ```
 
-Lämna in uppgiften senast den `2024-02-11` kl. `23:59:59`.
+## Status
 
-* Ni kan göra färdigt er uppgift efter deadline men ni hamnar sist i prioritering med att rättas.
-* Om ni inte lämnar in något alls får ni IG på er inlämning.
-* Om ni inte lämnar in i tid är högsta möjliga betyg G.
-* Inlämningar ska ske via SchoolHub´s plattform på [gitlab.dsve.se](https://gitlab.dsve.se/)
-
-## Frågor
-
-Återkom till utbildaren via Google Meet/Teams/Discord eller maila mig på `marmed02@gafe.molndal.se`.
-
-_OBS! Är det frågor som fler än du själv har nytta av att få svar på, använd er av Discord kanalen för frågor och svar._
-
-## Licens
-
-Licensen finns i filen [LICENSE.md](LICENSE).
+Finished course assignment, not maintained. The `.gitlab-ci.yml` pipeline belongs to the course's GitLab grading setup and does not run on GitHub.
